@@ -260,6 +260,10 @@
     {
       "source": "/peak/litepaper",
       "destination": "/peak/how-peak-works"
+    },
+    {
+      "source": "/getting-started/setup",
+      "destination": "/onboarding"
     }
   ]
 }

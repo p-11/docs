@@ -42,7 +42,18 @@ description: "Choose who holds your organization's root key, and request it."
   </Step>
 </Steps>
 
-The console shows "Root key requested". Every holder must approve the **Create Root Key** request within 24 hours. Strongpoint then creates the root key and sends each holder their share, which they [accept on their iPhone](/peak/accept-key-share). The **Root key** tab shows **Active** once every share is accepted.
+## After you request the root key
+
+Every holder gets an **Accept your root key share** request on their iPhone and must approve it within 24 hours. In the console, the **Root key** tab shows each stage:
+
+| What you see | What it means |
+|---|---|
+| "2 of 3 approved · waiting on …" | Holders are still approving. The names show who hasn't approved yet. |
+| "All holders approved. Creating the key" | Strongpoint is creating the root key. The holders show **Key creation pending**. |
+| "Waiting on 2 shares to be accepted" | The key is created. Each holder [accepts their share](/peak/accept-key-share) on their iPhone. |
+| **Active** | Every holder has accepted their share. |
+
+{/* TK: Tyler (Dec 2026) waited on Key creation pending with no idea how long it takes. Ask engineering for a typical time and state it here. */}
 
 ## If it does not work
 
