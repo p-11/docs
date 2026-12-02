@@ -1,8 +1,44 @@
 ---
 title: "What is Strongpoint?"
-description: "An introduction to Strongpoint."
+sidebarTitle: "What is Strongpoint?"
+description: "The parts of Strongpoint, and how a send moves through them."
 ---
 
-<Note>
-  This page is a placeholder. Content coming soon.
-</Note>
+Strongpoint is Project Eleven's platform for holding and moving your organization's digital assets. Your team works in a web console, but nothing sensitive happens there alone. Sending funds, inviting someone or changing a policy each starts a request, and the right people approve it on their iPhones before Strongpoint carries it out.
+
+## The parts of Strongpoint
+
+| Part | What you use it for |
+|---|---|
+| **The console** | The web app where you see your assets, start sends, manage your team and set policies. It can't approve anything on its own. |
+| **The Strongpoint Authenticator** | The iPhone app where you confirm each login and approve or reject requests, behind Face ID or Touch ID. |
+| **Policies** | Your rules for who must approve each kind of action, and how many of them. |
+| **PEAK** | Protects your organization's root key, which every account's keys come from. No single person, iPhone or server can use it alone. |
+| **The audit trail** | A record of every login, approval, send and change, linked so that no entry can be altered without it showing. |
+
+## How a send works
+
+1. An Operator, Admin or Owner requests a send from an account in the console.
+2. Strongpoint checks the account's **Send** policy to see who must approve, and how many of them.
+3. Each approver reviews the send on their iPhone and approves or rejects it.
+4. Once enough approvers approve, Strongpoint signs the transaction with the account's keys and sends it to the network.
+5. Every step is recorded in the audit trail.
+
+Other actions, such as inviting a teammate or changing a policy, follow the same path under their own policy.
+
+## Where to start
+
+<CardGroup cols={2}>
+  <Card title="Basics" icon="book-open" href="/getting-started/basics">
+    The terms you'll see across Strongpoint.
+  </Card>
+  <Card title="Onboarding" icon="rocket" href="/onboarding">
+    Accept your invitation, enroll your iPhone and log in.
+  </Card>
+  <Card title="PEAK setup" icon="key" href="/peak/overview">
+    For a new organization: set up the root key and backup key.
+  </Card>
+  <Card title="Portfolio" icon="wallet" href="/portfolio/overview">
+    Create accounts, receive funds and send them.
+  </Card>
+</CardGroup>
