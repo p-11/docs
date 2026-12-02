@@ -9,7 +9,7 @@ description: "Install the Strongpoint Authenticator and link it to your Strongpo
 
 <Steps>
   <Step title="Install the app">
-    On **Download the Strongpoint app**, scan the QR code with your iPhone camera and install the app. The app is installed from this link, so it does not appear in App Store search. Then click **I have the app**.
+    On **Download the Strongpoint app**, scan the QR code with your iPhone camera, or open [Strongpoint on the App Store](https://apps.apple.com/us/app/strongpoint/id6793056423) on your iPhone. Install the app, then click **I have the app**. If you already have it, update it to the latest version.
   </Step>
   <Step title="Scan the enrollment QR code">
     On your iPhone, unlock the Strongpoint Authenticator, tap **Open Camera**, and scan the QR code on **Enroll your iPhone**.
@@ -18,8 +18,11 @@ description: "Install the Strongpoint Authenticator and link it to your Strongpo
       <img src="/images/onboarding/enroll-qr.png" alt="Enroll your iPhone screen with two numbered steps and an enrollment QR code." style={{ maxWidth: "560px" }} />
     </Frame>
   </Step>
+  <Step title="Name your iPhone">
+    On **Review enrollment**, check the details. The **Device name** field suggests a name such as "Alice's iPhone". Change it if you like, for example to "Work iPhone", then tap **Continue**. Owners and Admins see this name on **Team**.
+  </Step>
   <Step title="Confirm on your iPhone">
-    In the app, check the enrollment details and confirm with Face ID or Touch ID. The app then shows a six-digit code.
+    Confirm with Face ID or Touch ID. The app then shows a six-digit code.
 
     <Frame caption="Figure 2: The app shows the code to type into the console.">
       <img src="/images/onboarding/app-enroll-code.png" alt="The Strongpoint Authenticator showing Enter this code with a six-digit code." style={{ maxWidth: "240px" }} />
@@ -38,16 +41,17 @@ description: "Install the Strongpoint Authenticator and link it to your Strongpo
   </Step>
 </Steps>
 
+Each iPhone can hold only one enrollment per organization. If you lose an iPhone, your organization loses at most one enrollment.
+
 ## If it does not work
 
 | What you see | What to do |
 |---|---|
-| "The download QR is unavailable" | Ask [Strongpoint support](mailto:support@strongpoint.projecteleven.com) for the App Store link. |
+| "The download QR is unavailable" | Open [Strongpoint on the App Store](https://apps.apple.com/us/app/strongpoint/id6793056423) on your iPhone. |
 | "Pairing failed - incorrect 6-digit code" | Click **Get a new QR code** and start again from step 2. |
-| The app does not accept the QR code | Click **Get a new QR code** and scan the new one. |
+| "QR code not recognized", with "This QR code can't be used for enrollment" | Update the Strongpoint app from the App Store. Then [log in](/onboarding/log-in), click **Enroll Device**, and scan the new QR code. |
 | "We could not start pairing", with "You already have a paired device for this organization" | This iPhone is already enrolled. Click **Log in**. |
+| "Use a different iPhone", with "This iPhone already holds an enrollment for this organization" | One iPhone can hold only one enrollment per organization. Ask an Owner or Admin to [send you a device enrollment](/organisation/send-device-enrollment), and open it on a different iPhone. |
 | "We could not start pairing", with "Request your team to issue you an enrollment" | Ask an Owner or Admin to [send you a device enrollment](/organisation/send-device-enrollment). |
 | "Awaiting Device Enrollment Approval" does not change | Ask an approver to [approve your iPhone](/policies-and-approvals/approve-request) in the Strongpoint Authenticator. |
 | "Your session expired. Please log in again." | More than 30 minutes passed since you set up your passkey or Google login. [Log in](/onboarding/log-in), then click **Enroll Device**. |
-
-{/* TK: link the App Store listing once the production URL is set (STRONGPOINT_PUBLIC_APP_STORE_URL). */}
