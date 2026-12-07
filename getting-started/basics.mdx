@@ -1,6 +1,37 @@
 ---
 title: "Basics"
-description: "Core concepts to understand before you start using Strongpoint."
+description: "The terms you'll see in the console and the app. Each one links to the page that covers it in full."
 ---
 
-<Note>This page is a placeholder. Content coming soon.</Note>
+## Your organization and team
+
+- **Organization.** Your company's space in Strongpoint. It holds your members, assets, policies and audit trail, kept separate from every other organization.
+- **Member.** A person in your organization. People join by [invitation](/onboarding/invite-users), and each invitation is itself approved before Strongpoint sends it.
+- **Role.** Every member has one role: **Owner**, **Admin**, **Operator** or **Auditor**. A role decides what a member can see and do in the console. See [Roles and permissions](/organisation/roles-and-permissions).
+- **Enrolled iPhone.** The iPhone a member links to their login by [enrolling it](/onboarding/enroll-iphone) in the Strongpoint Authenticator. They confirm every login and approval on it. One iPhone can hold only one enrollment per organization.
+
+## Approvals and policies
+
+- **Request.** Sending funds, inviting someone, changing a role or changing a policy each starts a request. Nothing happens until the request is approved. See [Approvals](/policies-and-approvals/approvals).
+- **Approver.** A member who can approve a request. Approvers decide on their enrolled iPhone, never in the console.
+- **Policy.** Sets who can approve an action, how many approvals it needs, and how long approvers have. For example, a policy might need 2 of 3 named people to approve each send. See [Policies](/policies-and-approvals/policies).
+- **Quorum.** How many approvals a request needs, written as M of N, such as 2 of 3. See [Quorums](/policies-and-approvals/quorums).
+
+<Warning>A new organization's policies each need just 1 approval. Raise them once your team has joined, so that no single person can approve their own sends. See [Change a policy](/policies-and-approvals/change-policy).</Warning>
+
+## Your assets
+
+- **Portfolio.** Where you manage the digital assets you hold in Strongpoint. See [Portfolio](/portfolio/overview).
+- **Account.** The top level of your portfolio. Each account has its own **Send** and **Manage** policies, which set who approves its sends and changes.
+- **Wallet.** Holds an account's funds on one network. An account can have as many wallets as you need.
+- **Address.** Where a wallet receives funds on-chain. A wallet can have more than one.
+- **Address book.** Saved external addresses your organization sends to. Adding one is approved, and you can limit sends to saved addresses. See [Address book](/address-book/overview).
+
+## Keys and records
+
+- **Root key.** Your organization's top-level key. Every account's keys come from it. It's split into shares across several members' iPhones, so no one holds it whole. See [PEAK setup](/peak/overview).
+- **Backup key.** A second copy of the root key, split across backup iPhones kept powered off. It can [recover the root key](/peak/recover-root-key) if too many holders lose their shares.
+- **Holder.** A member whose iPhone holds a share of the root key or backup key. Holders approve each use of the key.
+- **PEAK.** The system Strongpoint uses to protect your keys, so that no single person, iPhone or server can use them alone. See [How PEAK works](/peak/how-peak-works).
+- **Signing keys.** The page that shows the keys behind your accounts, and the algorithm each one signs with. See [Signing keys](/kms/overview).
+- **Audit trail.** A record of every login, approval, send and change in your organization. See [Audit trail](/audit/overview).
