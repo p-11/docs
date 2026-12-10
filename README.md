@@ -1,38 +1,26 @@
-# Mintlify Starter Kit
+# Strongpoint documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+This repository contains the user guides for [Strongpoint](https://strongpoint.projecteleven.com), Project Eleven's digital asset platform. The site uses [Mintlify](https://www.mintlify.com/docs).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Find the right file
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+- [`docs.json`](docs.json) defines the navigation, appearance and redirects.
+- [`index.mdx`](index.mdx) introduces Strongpoint and links to the guides.
+- Guide pages are MDX files grouped by topic, such as `onboarding/`, `portfolio/`, `policies-and-approvals/` and `peak/`.
+- `images/` contains screenshots; `logo/` contains the site logos.
+- [`.mintignore`](.mintignore) lists content excluded from the published site.
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
-
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
-
-```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the [AI tools guides](/ai-tools) for tool-specific setup.
+Read [`AGENTS.md`](AGENTS.md) for the documentation style and project instructions before editing.
 
 ## Development
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+Install the [Mintlify CLI](https://www.npmjs.com/package/mint):
 
 ```
 npm i -g mint
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+Run the preview from this repository's root, alongside `docs.json`:
 
 ```
 mint dev
@@ -40,9 +28,20 @@ mint dev
 
 View your local preview at `http://localhost:3000`.
 
+## Validate changes
+
+Before opening a pull request, run these commands from the repository root:
+
+```sh
+mint validate
+mint broken-links --check-redirects
+```
+
+`mint validate` checks the configuration and builds the documentation. `mint broken-links --check-redirects` checks internal page links and the destinations of redirects in `docs.json`. When moving a page, update its navigation entry and inbound links, and add a redirect for its old route.
+
 ## Publishing changes
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+Open a pull request with your documentation change. Deployment configuration belongs to the site's maintainers; contributors do not need to create another Mintlify site or install a GitHub app to propose a change.
 
 ## Need help?
 
