@@ -1,0 +1,62 @@
+---
+title: "Create a signer"
+description: "Request a code signing key, and choose which GitHub repositories can sign with it."
+---
+
+<Info>Owners and Admins can create a signer. Your approvers approve it before Strongpoint creates the key.</Info>
+
+## Before you start
+
+You need the GitHub repository's numeric ID. Get it with the GitHub CLI:
+
+```bash
+gh api repos/acme/app --jq .id
+```
+
+You can also create the signer without a repository and add one later.
+
+## Create the signer
+
+<Steps>
+  <Step title="Open Code Signing">
+    In the sidebar, go to **Developers** → **Code Signing**, and click **Create signer**.
+  </Step>
+  <Step title="Name the signer">
+    Enter a **Name**, such as `release-signing`. Use lowercase letters, digits, `-` and `_`, and start with a letter or digit. Your workflows use this name, and you can't rename the signer later.
+
+    Optionally, add a **Description** of what the signer is for.
+  </Step>
+  <Step title="Choose the algorithm">
+    Keep **ML-DSA-65**, or choose **ML-DSA-87** or **ECDSA P-256**. See [Algorithms](/developers/code-signing/overview#algorithms).
+  </Step>
+  <Step title="Add a trusted repository">
+    Click **Add a GitHub repository**, then fill in:
+
+    - **GitHub repository**: the owner and name, such as `acme/app`.
+    - **GitHub repository ID**: the number from [Before you start](#before-you-start).
+    - **Branches and tags**: one pattern per line, such as `refs/tags/v*` to sign only version tags. `*` matches one level, and `**` matches any depth.
+    - **Workflow files**: optional. Leave it empty to trust every workflow in the repository, or name one, such as `acme/app/.github/workflows/release.yml@**`.
+    - **Allow self-hosted runners**: leave it unchecked unless your release jobs run on your own machines.
+  </Step>
+  <Step title="Request the signer">
+    Click **Request signer**. The signer shows **Awaiting approval** until your approvers decide. Click **View request** to follow it.
+  </Step>
+</Steps>
+
+Approvers see the key reference, the algorithm and every repository the signer will trust. Once they approve, Strongpoint creates the key and the signer becomes **Active**. Next, [add the signing step](/developers/code-signing/sign-from-github-actions) to your workflow.
+
+If the request is rejected or expires, the signer shows **Not created**. It has no key, and you can reuse its name for a new signer.
+
+## Limits
+
+- A signer can trust up to 32 repositories.
+- Each repository can have up to 16 branch and tag patterns and 16 workflow file patterns.
+
+## If it does not work
+
+| Message | What to do |
+|---|---|
+| A signer already has this name. | Choose another name. Only a signer that was never created frees its name. |
+| Use owner/name, e.g. acme/app. | Enter the repository as `owner/name`. |
+| Enter GitHub's numeric repository id. | Use the number from `gh api repos/owner/name --jq .id`, not the repository name. |
+| Start each with owner/name, e.g. acme/app/.github/workflows/release.yml@\*\*. | Start every workflow file pattern with the repository's owner and name. |

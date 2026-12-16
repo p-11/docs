@@ -29,6 +29,23 @@
         ]
       },
       {
+        "group": "PEAK setup",
+        "pages": [
+          "peak/overview",
+          "peak/set-up-root-key",
+          "peak/accept-key-share",
+          "peak/set-up-backup-key",
+          "peak/test-root-key",
+          "peak/recover-root-key",
+          {
+            "group": "Technical docs",
+            "pages": [
+              "peak/how-peak-works"
+            ]
+          }
+        ]
+      },
+      {
         "group": "Portfolio",
         "pages": [
           "portfolio/overview",
@@ -66,7 +83,7 @@
         ]
       },
       {
-        "group": "Approvals",
+        "group": "Operations",
         "pages": [
           "policies-and-approvals/approvals",
           "policies-and-approvals/approve-request",
@@ -103,23 +120,6 @@
         ]
       },
       {
-        "group": "PEAK setup",
-        "pages": [
-          "peak/overview",
-          "peak/set-up-root-key",
-          "peak/accept-key-share",
-          "peak/set-up-backup-key",
-          "peak/test-root-key",
-          "peak/recover-root-key",
-          {
-            "group": "Technical docs",
-            "pages": [
-              "peak/how-peak-works"
-            ]
-          }
-        ]
-      },
-      {
         "group": "Audit trail",
         "pages": [
           "audit/overview",
@@ -127,9 +127,31 @@
         ]
       },
       {
-        "group": "Reference",
+        "group": "Developers",
         "pages": [
-          "reference/changelog"
+          {
+            "group": "Code signing",
+            "pages": [
+              "developers/code-signing/overview",
+              "developers/code-signing/create-signer",
+              "developers/code-signing/sign-from-github-actions",
+              "developers/code-signing/verify",
+              "developers/code-signing/manage-trusted-repositories"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Settings",
+        "pages": [
+          "settings"
+        ]
+      },
+      {
+        "group": "Legal",
+        "pages": [
+          "legal/terms-of-service",
+          "legal/privacy-policy"
         ]
       }
     ]
@@ -252,6 +274,10 @@
     {
       "source": "/getting-started/setup",
       "destination": "/onboarding"
+    },
+    {
+      "source": "/reference/changelog",
+      "destination": "/"
     }
   ]
 }

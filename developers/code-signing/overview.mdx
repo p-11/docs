@@ -1,0 +1,63 @@
+---
+title: "Code signing"
+sidebarTitle: "Overview"
+---
+
+Code signing lets your GitHub Actions workflows sign release files and container images with a key held in Strongpoint. Your approvers approve every signature on their iPhones, and anyone can check a signed file with the `sp` command-line tool.
+
+You find it in the console under **Developers** → **Code Signing**.
+
+## How it works
+
+1. **You create a signer.** A signer is a named signing key, such as `release-signing`. You choose its algorithm and the GitHub repositories it trusts. See [Create a signer](/developers/code-signing/create-signer).
+2. **Your approvers approve the signer.** Once they do, Strongpoint creates the key and the signer becomes **Active**.
+3. **A trusted workflow asks for a signature.** The `strongpoint/sign` step hashes your release files and sends the list to Strongpoint, along with GitHub's proof of which repository, branch or tag, and workflow is running. Strongpoint refuses any run that the signer doesn't trust. See [Sign from GitHub Actions](/developers/code-signing/sign-from-github-actions).
+4. **Your approvers approve the signature.** Their iPhone shows the repository and every file and image it covers, each with its SHA-256 digest.
+5. **Strongpoint signs.** The workflow attaches a `.sp.json` signature bundle to the GitHub release, next to each file. For a container image, it pushes the bundle to the image's registry.
+6. **Anyone verifies.** The `sp verify` command checks a file against its bundle. See [Verify a signed file](/developers/code-signing/verify).
+
+One approval covers every file and image in a signing step, so one release needs one approval.
+
+## Key terms
+
+- **Signer.** A name in your organization with exactly one signing key. Verifiers refer to it by its key reference, `<your organization>/<signer name>`.
+- **Trusted repository.** A GitHub repository whose workflows can ask the signer for signatures. You can limit it to certain branches and tags, and to certain workflow files.
+- **Sponsor.** The member who created the signer. Signing requests are raised in their name, and signing stops if they leave the organization.
+- **Signature bundle.** The `.sp.json` file that holds the signature and what was signed.
+
+## Who can do what
+
+| Action | Owner | Admin | Operator | Auditor |
+|---|---|---|---|---|
+| See signers | Yes | Yes | No | Yes |
+| Create a signer | Yes | Yes | No | No |
+| Add or remove trusted repositories | Yes | Yes | No | No |
+
+Creating a signer and each signature need approval. Both use your organization's default policy, because the **Policies** page doesn't list code signing yet. Adding or removing a trusted repository takes effect at once, without approval, and is recorded in the [audit trail](/audit/overview).
+
+## Algorithms
+
+| Algorithm | Post-quantum |
+|---|---|
+| **ML-DSA-65** (default) | Yes |
+| **ML-DSA-87** | Yes |
+| **ECDSA P-256** | No |
+
+Use ECDSA P-256 only if the people who verify your files need it.
+
+## Tasks
+
+<CardGroup cols={2}>
+  <Card title="Create a signer" icon="key" href="/developers/code-signing/create-signer">
+    Request a signing key and choose which repositories can use it.
+  </Card>
+  <Card title="Sign from GitHub Actions" icon="github" href="/developers/code-signing/sign-from-github-actions">
+    Add the signing step to a release workflow.
+  </Card>
+  <Card title="Verify a signed file" icon="badge-check" href="/developers/code-signing/verify">
+    Check a file or image with `sp verify`.
+  </Card>
+  <Card title="Manage trusted repositories" icon="code-branch" href="/developers/code-signing/manage-trusted-repositories">
+    Add or remove repositories, or stop a signer.
+  </Card>
+</CardGroup>
