@@ -66,7 +66,7 @@
         ]
       },
       {
-        "group": "Approvals",
+        "group": "Operations",
         "pages": [
           "policies-and-approvals/approvals",
           "policies-and-approvals/approve-request",
@@ -124,6 +124,33 @@
         "pages": [
           "audit/overview",
           "audit/export-audit-log"
+        ]
+      },
+      {
+        "group": "Discover",
+        "pages": [
+          "discover/code-inventory"
+        ]
+      },
+      {
+        "group": "Developers",
+        "pages": [
+          {
+            "group": "Code signing",
+            "pages": [
+              "developers/code-signing/overview",
+              "developers/code-signing/create-signer",
+              "developers/code-signing/sign-from-github-actions",
+              "developers/code-signing/manage-trusted-repositories",
+              "developers/code-signing/verify"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Settings",
+        "pages": [
+          "settings"
         ]
       },
       {
@@ -253,5 +280,22 @@
       "source": "/getting-started/setup",
       "destination": "/onboarding"
     }
-  ]
+  ],
+  "footer": {
+    "links": [
+      {
+        "header": "Legal",
+        "items": [
+          {
+            "label": "Terms of Service",
+            "href": "https://strongpoint.projecteleven.com/tos"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "https://strongpoint.projecteleven.com/privacy"
+          }
+        ]
+      }
+    ]
+  }
 }

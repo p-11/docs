@@ -1,0 +1,43 @@
+---
+title: "Manage trusted repositories"
+description: "Choose which GitHub repositories can sign with a signer, or stop a signer."
+---
+
+<Info>Owners and Admins can add or remove trusted repositories. Changes take effect at once, without approval, and are recorded in the audit trail.</Info>
+
+## Add a repository
+
+<Steps>
+  <Step title="Open the signer">
+    Go to **Developers** → **Code Signing**, and click the signer.
+  </Step>
+  <Step title="Add the repository">
+    Under **Trusted repositories**, click **Add repository**. Fill in the repository, its ID, and its branches and tags, as in [Create a signer](/developers/code-signing/create-signer#create-the-signer).
+  </Step>
+  <Step title="Confirm">
+    Click **Add repository**. Its workflows can now ask for signatures.
+  </Step>
+</Steps>
+
+A signer can trust up to 32 repositories. To add another, remove one first.
+
+## Remove a repository
+
+<Steps>
+  <Step title="Open the signer">
+    Go to **Developers** → **Code Signing**, and click the signer.
+  </Step>
+  <Step title="Remove the repository">
+    Under **Trusted repositories**, click **Remove** next to the repository, then **Remove** to confirm.
+  </Step>
+</Steps>
+
+The repository's workflows can no longer ask for signatures. Requests still waiting for approval are not signed. Signatures it already made stay valid.
+
+## Stop a signer
+
+You can't rename, disable or delete a signer yet. To stop one from signing, remove all its trusted repositories. Approvers can also reject any signing request that is still open.
+
+Files signed before you stopped the signer still verify.
+
+{/* TK: confirm with engineering when disabling or deleting a signer will be available. */}

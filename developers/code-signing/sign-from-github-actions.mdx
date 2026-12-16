@@ -1,0 +1,82 @@
+---
+title: "Sign from GitHub Actions"
+description: "Add the Strongpoint signing step to a release workflow."
+---
+
+Once a signer is **Active**, any workflow in one of its trusted repositories can ask it for signatures. Each request waits for your approvers.
+
+## Add the signing step
+
+<Steps>
+  <Step title="Copy the step">
+    Go to **Developers** → **Code Signing**, open the signer, and click **Copy workflow step** under **Sign from GitHub Actions**. The step already holds your organization and the signer's name.
+  </Step>
+  <Step title="Add it to your release workflow">
+    Paste the step after the job builds your files and creates the GitHub release. The job needs these permissions:
+
+    ```yaml
+    permissions:
+      id-token: write   # lets Strongpoint confirm which repository and workflow is asking
+      contents: write   # uploads the .sp.json bundles to the release
+
+    steps:
+      # …build your files and create the release…
+      - uses: strongpoint/sign@v1
+        with:
+          org: acme.com
+          key: release-signing
+          files: dist/*
+    ```
+  </Step>
+  <Step title="Run the workflow">
+    Push a tag or branch that the signer trusts. The step sends the list of files to Strongpoint and waits.
+  </Step>
+  <Step title="Approve on your iPhone">
+    Your approvers get a **Code signing signature** request. It shows the repository and each file or image with its SHA-256 digest. Approvers should check these match the release before they approve.
+  </Step>
+</Steps>
+
+Once enough approvers approve, the step writes a `<file>.sp.json` bundle next to each file and uploads the bundles to the release.
+
+## Sign container images
+
+To sign an image, use `images` instead of, or as well as, `files`. Pin the image by its digest:
+
+```yaml
+permissions:
+  id-token: write
+  packages: write   # pushes the signature to ghcr.io
+
+steps:
+  - uses: strongpoint/sign@v1
+    with:
+      org: acme.com
+      key: release-signing
+      images: ghcr.io/acme/app@${{ steps.build.outputs.digest }}
+```
+
+Strongpoint signs the image's digest, and the step pushes the bundle to the image's registry. If you name a tag instead, the step resolves it to a digest once, before the approval, and signs only that digest.
+
+One step can sign up to 64 files and images in total. Everything in one step shares one bundle, so anyone who can read one signature can see the names and digests of the rest. Sign files with different audiences, such as a public image and private files, in separate steps.
+
+## Step inputs
+
+| Input | Required | What it does |
+|---|---|---|
+| `org` | Yes | Your organization, as shown in the copied step. |
+| `key` | Yes | The signer's name. |
+| `files` | One of these | File patterns to sign, separated by spaces. `*` stays in a folder, and `**` crosses folders. |
+| `images` | One of these | Images to sign, ideally pinned as `registry/repo@sha256:…`. |
+| `timeout-minutes` | No | How long to wait for approval. The default is 60. |
+| `upload` | No | `auto` uploads to the release for the pushed tag, if one exists. `true` requires a release, and `false` never uploads. |
+
+## If it does not work
+
+| Problem | What to do |
+|---|---|
+| Strongpoint refuses the request. | Check that the repository is trusted, and that the branch or tag and workflow file match its patterns. See [Manage trusted repositories](/developers/code-signing/manage-trusted-repositories). |
+| The job fails on a self-hosted runner. | Turn on **Allow self-hosted runners** for that repository, only if you need it. |
+| The step times out. | No one approved in time. Ask your approvers to approve, then run the job again. |
+| Signing stopped for every repository. | The member who created the signer may have left the organization. Create a new signer. |
+
+{/* TK: confirm the exact refusal messages the Action prints, and add the approval timeout for a Code signing signature (default 1 hour in rs/codesign). */}

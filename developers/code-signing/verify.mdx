@@ -1,0 +1,56 @@
+---
+title: "Verify a signed file"
+description: "Check a signed file or container image with the sp command-line tool."
+---
+
+Anyone can check a file your organization signed. They don't need a Strongpoint account.
+
+## Install sp
+
+```bash
+cargo install strongpoint-sp
+```
+
+## Verify a file
+
+Download the file and its `.sp.json` bundle from the release, then run:
+
+```bash
+sp verify node-v1.4.2.tar.gz \
+  --bundle node-v1.4.2.tar.gz.sp.json \
+  --key acme.com/release-signing \
+  --repo acme/node
+```
+
+The command exits with `0` if the file verifies, and `1` if it doesn't.
+
+`--key` is the signer's key reference. You can copy it from the signer's page in the console, or with **Copy verify command** under **Verify**.
+
+`sp verify` checks that:
+
+- the signature is valid and made by that signer's key
+- the file's SHA-256 digest is one of the signed files
+- the file was built by the repository you named with `--repo`
+- the signing time is not in the future, and not before the key existed
+
+To also check the branch or tag and the workflow file, add `--ref`, such as `--ref 'refs/tags/v*'`, and `--workflow`.
+
+## Verify a container image
+
+```bash
+sp verify --image ghcr.io/acme/app@sha256:… --key acme.com/release-signing --repo acme/app
+```
+
+`sp` finds the signature in the image's registry. Pin the image by digest so you check exactly what you run. For a private registry, run `docker login` first.
+
+The signature names the image's repository, so it doesn't carry over to a copy pushed to another registry. To verify a mirror, add `--allow-any-repository`.
+
+## Verify offline
+
+`sp` fetches the signer's public keys from Strongpoint each time. To verify without a network connection, save them once:
+
+```bash
+sp trust-root --key acme.com/release-signing -o key.json
+```
+
+Then add `--trust-root key.json` to `sp verify`.
