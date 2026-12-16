@@ -29,6 +29,23 @@
         ]
       },
       {
+        "group": "PEAK setup",
+        "pages": [
+          "peak/overview",
+          "peak/set-up-root-key",
+          "peak/accept-key-share",
+          "peak/set-up-backup-key",
+          "peak/test-root-key",
+          "peak/recover-root-key",
+          {
+            "group": "Technical docs",
+            "pages": [
+              "peak/how-peak-works"
+            ]
+          }
+        ]
+      },
+      {
         "group": "Portfolio",
         "pages": [
           "portfolio/overview",
@@ -103,33 +120,10 @@
         ]
       },
       {
-        "group": "PEAK setup",
-        "pages": [
-          "peak/overview",
-          "peak/set-up-root-key",
-          "peak/accept-key-share",
-          "peak/set-up-backup-key",
-          "peak/test-root-key",
-          "peak/recover-root-key",
-          {
-            "group": "Technical docs",
-            "pages": [
-              "peak/how-peak-works"
-            ]
-          }
-        ]
-      },
-      {
         "group": "Audit trail",
         "pages": [
           "audit/overview",
           "audit/export-audit-log"
-        ]
-      },
-      {
-        "group": "Discover",
-        "pages": [
-          "discover/code-inventory"
         ]
       },
       {
@@ -141,8 +135,8 @@
               "developers/code-signing/overview",
               "developers/code-signing/create-signer",
               "developers/code-signing/sign-from-github-actions",
-              "developers/code-signing/manage-trusted-repositories",
-              "developers/code-signing/verify"
+              "developers/code-signing/verify",
+              "developers/code-signing/manage-trusted-repositories"
             ]
           }
         ]
