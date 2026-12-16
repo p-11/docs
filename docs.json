@@ -154,9 +154,10 @@
         ]
       },
       {
-        "group": "Reference",
+        "group": "Legal",
         "pages": [
-          "reference/changelog"
+          "legal/terms-of-service",
+          "legal/privacy-policy"
         ]
       }
     ]
@@ -279,23 +280,10 @@
     {
       "source": "/getting-started/setup",
       "destination": "/onboarding"
+    },
+    {
+      "source": "/reference/changelog",
+      "destination": "/"
     }
-  ],
-  "footer": {
-    "links": [
-      {
-        "header": "Legal",
-        "items": [
-          {
-            "label": "Terms of Service",
-            "href": "https://strongpoint.projecteleven.com/tos"
-          },
-          {
-            "label": "Privacy Policy",
-            "href": "https://strongpoint.projecteleven.com/privacy"
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }
