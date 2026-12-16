@@ -1,55 +1,62 @@
-# Mintlify Starter Kit
+# Strongpoint documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+This repository holds the user documentation for [Strongpoint](https://strongpoint.projecteleven.com), the custody platform from Project Eleven. The site is built with [Mintlify](https://mintlify.com).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Preview locally
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+You need Node.js 20 or later.
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+1. Install the Mintlify CLI.
 
-## AI-assisted writing
+   ```bash
+   npm i -g mint
+   ```
 
-Set up your AI coding tool to work with Mintlify:
+2. Run the dev server from the repository root, where `docs.json` lives.
+
+   ```bash
+   mint dev
+   ```
+
+3. Open `http://localhost:3000`.
+
+Before you open a pull request, check for broken links.
 
 ```bash
-npx skills add https://mintlify.com/docs
+mint broken-links
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+## Repository layout
 
-See the [AI tools guides](/ai-tools) for tool-specific setup.
+| Path | Contents |
+| --- | --- |
+| `docs.json` | Site configuration, sidebar navigation and redirects |
+| `index.mdx`, `getting-started/` | Overview and basics |
+| `onboarding.mdx`, `onboarding/` | Accepting an invite, enrolling an iPhone and logging in |
+| `portfolio/` | Accounts, wallets, sending and receiving funds |
+| `address-book/` | Saved addresses and send restrictions |
+| `peak/` | PEAK root keys, backup keys and recovery |
+| `kms/` | Key management and signing |
+| `policies-and-approvals/` | Policies and approval requests |
+| `audit/` | Audit trail and exports |
+| `organisation/` | Members, roles and devices |
+| `images/` | Screenshots, grouped by section |
+| `logo/`, `favicon.svg` | Brand assets |
 
-## Development
+## Contributing
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+1. Create a branch from `main`. Use one branch and one pull request per section.
+2. Write pages as MDX files with YAML frontmatter. Add every new page to `docs.json`, or it won't appear in the sidebar.
+3. When you move or delete a page, add a redirect in `docs.json` so old links keep working.
+4. Sign your commits.
+5. Open a pull request against `main` and ask for a review.
 
-```
-npm i -g mint
-```
+The Strongpoint product code is the source of truth. Check button labels, limits and behavior against it before you document them.
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+## Publishing
 
-```
-mint dev
-```
+The Mintlify GitHub app deploys `main` to production. A merged pull request goes live within a few minutes. Don't push to `main` directly.
 
-View your local preview at `http://localhost:3000`.
+## Support
 
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Questions about the product go to [support@projecteleven.com](mailto:support@projecteleven.com).
